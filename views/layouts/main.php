@@ -35,9 +35,9 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <header id="header">
         <?php
         NavBar::begin([
-            'brandLabel' => Yii::$app->name,
+            'brandLabel' => Html::img('/img/logo.svg', ['class' => 'logo']),
             'brandUrl' => Yii::$app->homeUrl,
-            'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top']
+            'options' => ['class' => 'navbar-expand-md navbar-light bg-light fixed-top']
         ]);
 
         echo Nav::widget([
@@ -60,7 +60,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                     . Html::beginForm(['/site/logout'])
                     . Html::submitButton(
                         'Выйти (' . Yii::$app->user->identity->login . ')',
-                        ['class' => 'nav-link btn btn-link logout']
+                        ['class' => 'nav-link btn btn-link logout text-dark']
                     )
                     . Html::endForm()
                     . '</li>'
@@ -86,9 +86,14 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 
     <footer id="footer" class="mt-auto py-3 bg-light">
         <div class="container">
-            <div class="row text-muted">
-                <div class="col-md-6 text-center text-md-start">&copy; My Company <?= date('Y') ?></div>
-                <div class="col-md-6 text-center text-md-end"><?= Yii::powered() ?></div>
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="text-light" style="color: rgb(184, 184, 184);">
+                    Улица Пушкина, дом колотушкино
+                </div>
+                <div class="d-flex gap-2">
+                    <img src="/img/max.webp" alt="" class="footer-icon">
+                    <img src="/img/vk.png" alt="" class="footer-icon">
+                </div>
             </div>
         </div>
     </footer>

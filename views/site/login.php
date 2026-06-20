@@ -50,7 +50,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     <div>
                         <span>Ещё не зарегистрированы?</span>
-                        <?= Html::a('Зарегистрироваться', 'login') ?>
+                        <?= Html::a('Зарегистрироваться', 'register') ?>
                     </div>
 
                     <?php ActiveForm::end(); ?>

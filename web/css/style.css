@@ -27,3 +27,108 @@
 .my-toast.show {
    opacity: 1;
 }
+
+#main {
+   animation: main 1s ease 1;
+}
+
+@keyframes main {
+   0% {
+      opacity: 0;
+   }
+   100% {
+      opacity: 1;
+   }
+}
+
+.is-valid {
+   animation: is-valid 1s ease 1;
+}
+
+@keyframes is-valid {
+   0% {
+      transform: translateX(0);
+   }
+
+   50% {
+      transform: translateX(-20px);
+   }
+
+   100% {
+      transform: translateX(0);
+   }
+}
+
+.is-invalid {
+   animation: is-invalid 1s ease 1;
+}
+
+@keyframes is-invalid {
+   0% {
+      transform: translateX(0);
+   }
+
+   50% {
+      transform: translateX(20px);
+   }
+
+   100% {
+      transform: translateX(0);
+   }
+}
+
+.invalid-feedback {
+   animation: invalid-feedback 1s ease 1;
+}
+
+@keyframes invalid-feedback {
+   0% {
+      transform: translateX(0);
+   }
+
+   50% {
+      transform: translateX(20px);
+   }
+
+   100% {
+      transform: translateX(0);
+   }
+}
+
+.logo {
+   height: 30px;
+   margin-top: -10px;
+}
+
+body {
+   background-color: #f2efe9;
+}
+
+.btn-accent {
+   background-color: #3daa92 !important;
+   border: none;
+}
+
+.btn-second {
+   border-color: #a18cbf !important;
+   color: #a18cbf !important;
+}
+
+.btn-second:hover {
+   background-color: #dedae4 !important;
+}
+
+#footer {
+   background-color: #1a2c3e !important;
+}
+
+h1,
+h3,
+h5 {
+   color: #2a7faa;
+}
+
+.footer-icon {
+   height: 30px;
+   cursor: pointer;
+}
