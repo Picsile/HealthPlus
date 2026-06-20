@@ -9,6 +9,7 @@ use yii\bootstrap5\Breadcrumbs;
 use yii\bootstrap5\Html;
 use yii\bootstrap5\Nav;
 use yii\bootstrap5\NavBar;
+use yii\helpers\Json;
 
 AppAsset::register($this);
 
@@ -42,7 +43,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         echo Nav::widget([
             'options' => ['class' => 'navbar-nav'],
             'items' => [
-                ['label' => 'Home', 'url' => ['/site/index']],
+                ['label' => 'Главная', 'url' => ['/site/index']],
 
                 Yii::$app->user->isGuest
                     ? ['label' => 'Регистрация', 'url' => ['/site/register']] : '',
@@ -68,7 +69,11 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             <?php if (!empty($this->params['breadcrumbs'])): ?>
                 <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
             <?php endif ?>
-            <?= Alert::widget() ?>
+            <? // Alert::widget() 
+            ?>
+            <?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>
+                <?php $this->registerJs('createToast("' . $message . '", "' . $type . '");') ?>
+            <?php endforeach; ?>
             <?= $content ?>
         </div>
     </main>
@@ -81,6 +86,9 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             </div>
         </div>
     </footer>
+
+    <div id="for-toasts">
+    </div>
 
     <?php $this->endBody() ?>
 </body>

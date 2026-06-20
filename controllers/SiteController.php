@@ -87,7 +87,7 @@ class SiteController extends Controller
     }
 
     /**
-     * Login action.
+     * Метод авторизации пользователя на сайте
      *
      * @return Response|string
      */
@@ -98,8 +98,17 @@ class SiteController extends Controller
         }
 
         $model = new LoginForm();
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->goBack();
+        if ($model->load(Yii::$app->request->post())) {
+
+            if ($model->login()) {
+                Yii::$app->session->setFlash('success', 'Вы успешно вошли в систему!');
+
+                if (Yii::$app->user->identity?->isAccount) {
+                    return $this->redirect('/account');
+                } else {
+                    return $this->redirect('/admin');
+                }
+            }
         }
 
         $model->password = '';
@@ -118,15 +127,5 @@ class SiteController extends Controller
         Yii::$app->user->logout();
 
         return $this->goHome();
-    }
-
-    /**
-     * Displays about page.
-     *
-     * @return string
-     */
-    public function actionAbout()
-    {
-        return $this->render('about');
     }
 }
