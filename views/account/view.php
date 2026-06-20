@@ -11,17 +11,12 @@ $this->params['breadcrumbs'][] = ['label' => 'Мои заявки', 'url' => ['i
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
 ?>
-<style>
-    .detail-view th {
-        padding-left: 18px !important;
-        width: 33%;
-    }
-</style>
+
 
 <div class="application-view">
 
     <div class="d-flex gap-3 align-items-center mb-3">
-        <?= Html::a('< Назад', ['index'], ['class' => 'btn btn-accent btn-primary']) ?>
+        <?= Html::a('Назад', ['index'], ['class' => 'btn btn-accent btn-primary']) ?>
         <h3><?= Html::encode($this->title) ?></h3>
     </div>
 

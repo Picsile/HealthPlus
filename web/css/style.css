@@ -1,3 +1,9 @@
+
+
+h4 {
+   margin: 0 !important;
+}
+
 #for-toasts {
    position: fixed;
    bottom: 50px;
@@ -100,8 +106,16 @@
    margin-top: -10px;
 }
 
+@font-face {
+   font-family: Tahoma;
+   src: url("../fonts/tahoma.ttf") format("truetype");
+   font-weight: normal;
+   font-style: normal;
+}
+
 body {
    background-color: #f2efe9;
+   font-family: Tahoma !important;
 }
 
 .btn-accent {
@@ -110,6 +124,7 @@ body {
 }
 
 .btn-second {
+   background-color: transparent !important;
    border-color: #a18cbf !important;
    color: #a18cbf !important;
 }
@@ -131,4 +146,23 @@ h5 {
 .footer-icon {
    height: 30px;
    cursor: pointer;
+}
+
+.home-img {
+   opacity: 0.5;
+   width: 350px !important;
+   aspect-ratio: 1/1;
+   border-radius: 40%;
+   transition: 0.5s;
+   margin-bottom: 20px;
+}
+
+.home-img:hover {
+   opacity: 1;
+   scale: 1.1;
+}
+
+.detail-view th {
+   padding-left: 18px !important;
+   width: 33%;
 }

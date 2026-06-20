@@ -5,16 +5,10 @@ use yii\widgets\DetailView;
 
 ?>
 
-<style>
-    .detail-view th {
-        padding-left: 18px !important;
-        width: 33%;
-    }
-</style>
 <div class="application card my-3">
     <div class="card-header d-flex align-items-center justify-content-between">
-        <h5>Заявка №<?= $model->id ?></h5>
-        <?= Html::a('Просмотр >', ['view', 'id' => $model->id], ['class' => 'btn btn-second btn-outline-primary']) ?>
+        <h4>Заявка №<?= $model->id ?></h4>
+        <?= Html::a('Просмотр', ['view', 'id' => $model->id], ['class' => 'btn btn-second btn-outline-primary']) ?>
     </div>
     <div class="card-body p-0">
         <?= DetailView::widget([
