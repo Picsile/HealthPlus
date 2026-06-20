@@ -78,7 +78,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             <? // Alert::widget() 
             ?>
             <?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>
-                <?php $this->registerJs('createToast("' . $message . '", "' . $type . '");') ?>
+                <?php $this->registerJs("createToast('" . $message . "', '" . $type . "');") ?>
             <?php endforeach; ?>
             <?= $content ?>
         </div>

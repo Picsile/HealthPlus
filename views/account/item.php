@@ -11,10 +11,10 @@ use yii\widgets\DetailView;
         width: 33%;
     }
 </style>
-<div class="application card my-2">
+<div class="application card my-3">
     <div class="card-header d-flex align-items-center justify-content-between">
         <h5>Заявка №<?= $model->id ?></h5>
-        <?= Html::a('Просмотр >', ['view', 'id' => $model->id], ['class' => 'btn btn-accent btn-outline-primary']) ?>
+        <?= Html::a('Просмотр >', ['view', 'id' => $model->id], ['class' => 'btn btn-second btn-outline-primary']) ?>
     </div>
     <div class="card-body p-0">
         <?= DetailView::widget([
@@ -55,7 +55,7 @@ use yii\widgets\DetailView;
         ]) ?>
 
         <div class="d-flex flex-wrap gap-1 pt-0 p-3">
-            <?= $model->status->alias == 'Finish' && !$model->feedback ? Html::a('Оставить отзыв', ['feedback', 'id' => $model->id], ['class' => 'btn btn-accent btn-outline-primary']) : '' ?>
+            <?= $model->status->alias == 'Finish' && !$model->feedback ? Html::a('Оставить отзыв', ['feedback', 'id' => $model->id], ['class' => 'btn btn-second btn-outline-primary']) : '' ?>
         </div>
     </div>
 </div>
