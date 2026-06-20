@@ -46,7 +46,14 @@ class Application extends \yii\db\ActiveRecord
             [['service_type_id'], 'exist', 'skipOnError' => true, 'targetClass' => ServiceType::class, 'targetAttribute' => ['service_type_id' => 'id']],
             [['status_id'], 'exist', 'skipOnError' => true, 'targetClass' => Status::class, 'targetAttribute' => ['status_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
+            ['date', 'dateValid'],
         ];
+    }
+
+    public function dateValid() {
+        if (strtotime($this->date) < strtotime(date('Y-m-d'))) {
+            $this->addError('date', 'Дата не может быть раньше текущей');
+        }
     }
 
     /**
@@ -55,13 +62,13 @@ class Application extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'user_id' => 'User ID',
-            'service_type_id' => 'Service Type ID',
-            'date' => 'Date',
-            'pay_type_id' => 'Pay Type ID',
-            'status_id' => 'Status ID',
-            'created_at' => 'Created At',
+            'id' => '№',
+            'user_id' => 'ФИО',
+            'service_type_id' => 'Наименование обследования или консультации',
+            'date' => 'Желаемая дата посещения',
+            'pay_type_id' => 'Удобный способ оплаты',
+            'status_id' => 'Статус',
+            'created_at' => 'Время создания заявки',
         ];
     }
 
@@ -114,5 +121,4 @@ class Application extends \yii\db\ActiveRecord
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
-
 }

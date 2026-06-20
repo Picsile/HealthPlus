@@ -3,6 +3,8 @@
 namespace app\controllers;
 
 use app\models\Application;
+use app\models\Feedback;
+use Yii;
 use yii\data\ActiveDataProvider;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -22,7 +24,7 @@ class AccountController extends Controller
             parent::behaviors(),
             [
                 'verbs' => [
-                    'class' => VerbFilter::className(),
+                    'class' => VerbFilter::class,
                     'actions' => [
                         'delete' => ['POST'],
                     ],
@@ -39,17 +41,17 @@ class AccountController extends Controller
     public function actionIndex()
     {
         $dataProvider = new ActiveDataProvider([
-            'query' => Application::find(),
-            /*
+            'query' => Application::find()->where(['user_id' => Yii::$app->user->id]),
+
             'pagination' => [
-                'pageSize' => 50
+                'pageSize' => 5
             ],
             'sort' => [
                 'defaultOrder' => [
                     'id' => SORT_DESC,
                 ]
             ],
-            */
+
         ]);
 
         return $this->render('index', [
@@ -71,8 +73,8 @@ class AccountController extends Controller
     }
 
     /**
-     * Creates a new Application model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
+     * Метод создания заявки
+     * Данные с клиенской части: наименование обследования или консультации, желаемая дата посещения и удобный способ оплаты
      * @return string|\yii\web\Response
      */
     public function actionCreate()
@@ -80,8 +82,14 @@ class AccountController extends Controller
         $model = new Application();
 
         if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
+            if ($model->load($this->request->post())) {
+                $model->user_id = Yii::$app->user->id;
+                $model->status_id = 1;
+
+                if ($model->save()) {
+                    Yii::$app->session->setFlash('success', 'Вы успешно создали заявку!');
+                    return $this->redirect(['view', 'id' => $model->id]);
+                }
             }
         } else {
             $model->loadDefaultValues();
@@ -93,37 +101,30 @@ class AccountController extends Controller
     }
 
     /**
-     * Updates an existing Application model.
-     * If update is successful, the browser will be redirected to the 'view' page.
+     * Метод оставления отзыва
+     * Входные данные: текст отзыва
      * @param int $id ID
      * @return string|\yii\web\Response
      * @throws NotFoundHttpException if the model cannot be found
      */
-    public function actionUpdate($id)
+    public function actionFeedback($id)
     {
         $model = $this->findModel($id);
+        $feedback = new Feedback();
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($this->request->isPost && $feedback->load($this->request->post())) {
+            $feedback->application_id = $model->id;
+
+            if ($feedback->save()) {
+                Yii::$app->session->setFlash('success', 'Вы успешно оставили отзыв!');
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
 
-        return $this->render('update', [
+        return $this->render('feedback', [
             'model' => $model,
+            'feedback' => $feedback,
         ]);
-    }
-
-    /**
-     * Deletes an existing Application model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return \yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionDelete($id)
-    {
-        $this->findModel($id)->delete();
-
-        return $this->redirect(['index']);
     }
 
     /**

@@ -45,6 +45,12 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             'items' => [
                 ['label' => 'Главная', 'url' => ['/site/index']],
 
+                Yii::$app->user->identity?->isAccount
+                    ? ['label' => 'Личный кабинет', 'url' => ['/account']] : '',
+
+                Yii::$app->user->identity?->isAdmin
+                    ? ['label' => 'Панель администратора', 'url' => ['/admin']] : '',
+
                 Yii::$app->user->isGuest
                     ? ['label' => 'Регистрация', 'url' => ['/site/register']] : '',
 

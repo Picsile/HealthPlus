@@ -56,4 +56,8 @@ class ServiceType extends \yii\db\ActiveRecord
         return $this->hasMany(Application::class, ['service_type_id' => 'id']);
     }
 
+    public static function getServiceTypes(): array | null
+    {
+        return static::find()->select('title')->indexBy('id')->column();
+    }
 }
